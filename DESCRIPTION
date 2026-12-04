@@ -1,7 +1,7 @@
 Package: StratOrientapp
 Type: Package
 Title: Interactive Platform for Configurational Analysis of Firm Strategic Orientation
-Version: 0.0.0.9001
+Version: 0.0.0.9002
 Authors@R: c(
     person("Ibrahim", "Niankara", email = "Ibrahim.niankara@aau.ac.ae",
            role = c("aut", "cre")),

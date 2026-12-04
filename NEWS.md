@@ -1,3 +1,9 @@
+# StratOrientapp 0.0.0.9002
+
+* Stata files uploaded in the Data tab are read as plain columns with 'haven'
+  2.6.0 or later, which attaches a `haven_meta` object to every column (this
+  failed one test on GitHub Actions). Tested against StratOrient 0.1.1.
+
 # StratOrientapp 0.0.0.9001
 
 * Requires StratOrient >= 0.1.0 (CRAN release candidate); all 129 tests pass against it.
