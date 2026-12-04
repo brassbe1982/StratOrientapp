@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.Rdata
+*.Rcheck/
+*.tar.gz
+tests/testthat/_problems/
+rsconnect/
+# never commit WBES microdata or fits
+*.dta
+*.csv.gz
+ComprehData*
+WBES_ECA_MENA_datF*
