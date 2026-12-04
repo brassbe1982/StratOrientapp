@@ -6,7 +6,8 @@
 # StratOrientapp installs StratOrient and TriCopula from GitHub (Remotes field).
 # The macOS R-devel job installs only the hard dependencies plus what the tests and
 # vignettes need, and checks with _R_CHECK_FORCE_SUGGESTS_=false (the set-up used for
-# TriCopula, SwitchEconometrics and RoyAI).
+# TriCopula, SwitchEconometrics and RoyAI). For StratOrientapp that job first installs
+# GDAL, PROJ, GEOS, udunits and abseil with Homebrew (added 4 Dec 2026).
 on:
   push:
     branches: [main, master]
@@ -53,6 +54,12 @@ jobs:
           r-version: ${{ matrix.config.r }}
           http-user-agent: ${{ matrix.config.http-user-agent }}
           use-public-rspm: true
+
+      # macOS R-devel has no binary packages, so the app's spatial imports (sf, and terra
+      # through leaflet/raster; units; s2) are compiled from source and need these libraries.
+      - name: Spatial system libraries (StratOrientapp, macOS R-devel)
+        if: runner.os == 'macOS' && matrix.config.r == 'devel' && github.event.repository.name == 'StratOrientapp'
+        run: brew install pkg-config gdal proj geos udunits abseil
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:

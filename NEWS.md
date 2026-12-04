@@ -1,3 +1,9 @@
+# StratOrientapp 0.0.0.9003
+
+* Stata files are read with `haven::zap_meta()` when 'haven' has it (2.6.0 or
+  later, where `zap_formats()` is deprecated) and with `zap_formats()` otherwise,
+  so neither version warns.
+
 # StratOrientapp 0.0.0.9002
 
 * Stata files uploaded in the Data tab are read as plain columns with 'haven'

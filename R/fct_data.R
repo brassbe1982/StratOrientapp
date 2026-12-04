@@ -64,12 +64,11 @@ app_read_data <- function(path, name = basename(path), prepare = FALSE) {
     },
     dta = {
       if (!requireNamespace("haven", quietly = TRUE)) stop("Reading Stata files needs the 'haven' package.", call. = FALSE)
-      x <- haven::zap_formats(haven::zap_labels(haven::read_dta(path)))
-      ## haven >= 2.6.0 also attaches a "haven_meta" object to each column: drop it so that
-      ## the columns are plain vectors, as with earlier haven versions
-      x[] <- lapply(x, function(v) { attr(v, "haven_meta") <- NULL; v })
-      attr(x, "haven_meta") <- NULL
-      x
+      x <- haven::zap_labels(haven::read_dta(path))
+      ## haven >= 2.6.0 attaches a "haven_meta" object to each column and replaces
+      ## zap_formats() by zap_meta(); either way the columns become plain vectors
+      zap <- if ("zap_meta" %in% getNamespaceExports("haven")) "zap_meta" else "zap_formats"
+      getExportedValue("haven", zap)(x)
     },
     rds = readRDS(path),
     rda = , rdata = {
